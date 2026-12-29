@@ -6,10 +6,25 @@ import { createBooking } from './booking.js';
 import { models } from './models.js';
 import { seed } from './seed.js';
 
+// A free cluster can be slow to answer right after a deploy or a pause, so try a few times.
+// Only "cannot reach the server" is retried. A wrong password still fails at once.
+async function connect(uri, options, attempts = 8) {
+  for (let n = 1; ; n++) {
+    try {
+      return await mongoose.connect(uri, { ...options, serverSelectionTimeoutMS: 10_000 });
+    } catch (err) {
+      if (err.name !== 'MongooseServerSelectionError' || n === attempts) throw err;
+      console.error(`Database not reachable yet (attempt ${n} of ${attempts}), trying again`);
+      await mongoose.disconnect();
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
+}
+
 export async function startServer(config) {
   // Atlas connection strings often name no database. Use "seatlock" then, not the shared "test".
   const named = /^mongodb(\+srv)?:\/\/[^/]+\/[^?]+/.test(config.mongoUri);
-  await mongoose.connect(config.mongoUri, { maxPoolSize: 50, ...(!named && { dbName: 'seatlock' }) });
+  await connect(config.mongoUri, { maxPoolSize: 50, ...(!named && { dbName: 'seatlock' }) });
   // Collections and unique indexes must exist before the first transaction.
   for (const m of models) await m.init();
   await seed(config);
