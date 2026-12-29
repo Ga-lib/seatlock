@@ -11,7 +11,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: TRUST_PROXY
-        value: "1"
+        value: "3"
       - key: JWT_SECRET
         generateValue: true
       - key: MONGODB_URI

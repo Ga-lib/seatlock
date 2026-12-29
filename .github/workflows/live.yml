@@ -38,6 +38,7 @@ jobs:
   second-address:
     # Another machine: its allowance should be its own.
     needs: live
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
