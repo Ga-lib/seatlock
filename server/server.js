@@ -7,7 +7,9 @@ import { models } from './models.js';
 import { seed } from './seed.js';
 
 export async function startServer(config) {
-  await mongoose.connect(config.mongoUri, { maxPoolSize: 50 });
+  // Atlas connection strings often name no database. Use "seatlock" then, not the shared "test".
+  const named = /^mongodb(\+srv)?:\/\/[^/]+\/[^?]+/.test(config.mongoUri);
+  await mongoose.connect(config.mongoUri, { maxPoolSize: 50, ...(!named && { dbName: 'seatlock' }) });
   // Collections and unique indexes must exist before the first transaction.
   for (const m of models) await m.init();
   await seed(config);
