@@ -7,4 +7,4 @@
 - Live at https://seatlock-86rb.onrender.com (Render free, Singapore; Atlas free cluster in Mumbai, shared with another project, own `seatlock` database).
 - First live deploys failed because the database did not answer in time. Startup now retries.
 - Live check added and passing: two phone-sized browsers, one winner per seat, repeated payment, rate limit per visitor.
-- Not yet done: `ADMIN_EMAIL` and `ADMIN_PASSWORD` are not set on Render, so adding events is tested locally and in CI only.
+- Admin account set on Render. Admin login and the Add event page open on the live site; saving an event there has not been tried (it is tested locally and in CI).
