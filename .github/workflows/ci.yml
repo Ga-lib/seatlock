@@ -28,3 +28,4 @@ jobs:
           node e2e/two-browsers.js
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          BASE_URL: http://127.0.0.1:3100
