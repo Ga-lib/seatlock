@@ -1,0 +1,47 @@
+name: Live check
+# Runs against the deployed site. By hand, or when the check itself changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/live.yml, 'e2e/**']
+permissions:
+  contents: read
+env:
+  BASE_URL: https://seatlock-86rb.onrender.com
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Pushes also redeploy the site, so let that finish first.
+      - run: sleep 150
+        if: github.event_name == 'push'
+      - run: curl -sSf --retry 20 --retry-delay 6 --retry-all-errors "$BASE_URL/healthz"
+      - name: Two phone-sized browsers
+        run: node e2e/two-browsers.js shots
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: One seat, one winner
+        run: node e2e/live-api.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots
+          path: shots
+  second-address:
+    # Another machine: its allowance should be its own.
+    needs: live
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node e2e/live-api.js
+        env:
+          LIMITS_ONLY: '1'
