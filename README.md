@@ -4,7 +4,7 @@
 
 Event booking with timed seat locking. Pick seats, hold them for 5 minutes, pay (demo only). Everyone watching the same event sees seats change live.
 
-**Live demo:** LIVE_URL (tap **Try the demo**, no sign-up; the free server may take about a minute to wake)
+**Live demo:** https://seatlock-86rb.onrender.com (tap **Try the demo**, no sign-up; the free server may take about a minute to wake)
 
 | Events | Your hold | What others see | Booked |
 | --- | --- | --- | --- |
@@ -45,6 +45,19 @@ The rules that must not break:
 | Pay after expiry, with the sweeper off | refused |
 
 CI also opens two separate browsers and checks that one sees the other hold, buy and release seats.
+
+### On the live site
+
+[`live.yml`](.github/workflows/live.yml) runs against the deployed site from GitHub Actions. Results from 29 Dec 2026:
+
+| Case | Result |
+| --- | --- |
+| Two phone-sized browsers (390 px wide) | Each saw the other's hold, sale and release without reloading |
+| 10 guests request one seat at once | 1 wins, 9 refused |
+| Same payment sent 5 times at once | 1 order, 1 ticket |
+| Sign-in limit with a forged address on every request | Limit still counts down; a second machine gets its own |
+
+This is a correctness check, not a load test of the free hosting.
 
 ## Load test
 

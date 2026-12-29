@@ -12,3 +12,9 @@
 | Demo guests are real accounts that expire | The demo uses the same code path as a signed-up user. |
 | Admin comes from environment variables | No public way to become admin. |
 | Tests run against a real MongoDB replica set | Mocks cannot show write conflicts. |
+
+## Trust three proxy hops on Render
+With one hop, rate limits counted Render's own proxies, so the live check showed one visitor spread over several counters. With three, the count follows the visitor and forged `X-Forwarded-For` values are ignored. Measured on the live site. If Render changes its network, the live check will fail.
+
+## Retry the first database connection
+A free Atlas cluster can be slow to answer. Startup tries 8 times when the server cannot be reached; a wrong password still fails at once.

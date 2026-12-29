@@ -3,7 +3,8 @@
 ## 2026-12-29
 - Server, React app, 18 tests, CI workflow, load test and two-browser check written.
 - Checked locally: tests pass, two-browser check passes.
-- Next: confirm CI on GitHub, deploy to Render, check the live link.
 - CI passed on GitHub (commit da54201). The first run failed because the browser check used the wrong port; fixed.
-- Render service created (free, Singapore). Waiting for `MONGODB_URI` before the live link can work.
-- Not yet done: live checks on the deployed site, live link in the README.
+- Live at https://seatlock-86rb.onrender.com (Render free, Singapore; Atlas free cluster in Mumbai, shared with another project, own `seatlock` database).
+- First live deploys failed because the database did not answer in time. Startup now retries.
+- Live check added and passing: two phone-sized browsers, one winner per seat, repeated payment, rate limit per visitor.
+- Not yet done: `ADMIN_EMAIL` and `ADMIN_PASSWORD` are not set on Render, so adding events is tested locally and in CI only.

@@ -11,3 +11,5 @@
 - The JWT is kept in `localStorage`.
 - Changing `ADMIN_EMAIL` does not remove the old admin's role.
 - The load test ran on one small local machine, not on the free hosting.
+- The Atlas free cluster pauses after long inactivity and must be resumed by hand.
+- Each live check sells three seats in the sample events.
