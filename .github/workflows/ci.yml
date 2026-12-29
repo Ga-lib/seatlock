@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+      - name: Start MongoDB as a one-node replica set
+        run: docker run -d -p 127.0.0.1:27017:27017 mongo:8 --replSet rs0 --bind_ip_all
+      - run: npm ci
+      - run: npm run rs:init
+      - run: npm test
+      - run: npm run build
+      - name: Two-browser live update check
+        run: |
+          PORT=3100 node server/index.js &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3100/healthz && break; sleep 1; done
+          node e2e/two-browsers.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome

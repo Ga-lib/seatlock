@@ -1,0 +1,35 @@
+{
+  "name": "seatlock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Event booking with timed seat locking",
+  "author": "Wakib Jahan Galib",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "npm ci --prefix client --include=dev && npm run build --prefix client",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "loadtest": "node loadtest/run.js",
+    "rs:init": "node scripts/init-replica-set.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.7",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "autocannon": "^9.0.0",
+    "playwright-core": "^1.66.1",
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2"
+  }
+}
